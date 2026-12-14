@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172c25">
+  <title>Export Creative — Навигатор экспорта</title>
+
+  <style>
+    :root {
+      --bg: #172c25;
+      --bg-light: #203a30;
+      --bg-card: #294438;
+      --gold: #c9a45c;
+      --gold-light: #e0c486;
+      --white: #f7f6f1;
+      --muted: #c1c9c1;
+      --border: rgba(201, 164, 92, 0.35);
+      --danger: #e6a18e;
+      --radius: 16px;
+      --shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* Шапка */
+
+    header {
+      padding: 24px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gold-light);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .brand svg {
+      width: 52px;
+      height: 45px;
+      flex-shrink: 0;
+    }
+
+    .header-label {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* Экраны */
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Главный экран */
+
+    .hero {
+      min-height: calc(100vh - 100px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 35px 0 65px;
+    }
+
+    .hero-content {
+      max-width: 760px;
+      width: 100%;
+    }
+
+    .eyebrow {
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.1;
+      font-weight: 500;
+      letter-spacing: -1.5px;
+      margin-bottom: 18px;
+    }
+
+    .hero-subtitle {
+      color: var(--muted);
+      font-size: clamp(16px, 2.5vw, 20px);
+      max-width: 600px;
+      margin: 0 auto 34px;
+    }
+
+    .hero-image {
+      width: 100%;
+      max-width: 760px;
+      height: 310px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow), 0 0 25px rgba(201, 164, 92, 0.08);
+      margin: 0 auto 34px;
+      display: block;
+    }
+
+    .primary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      padding: 14px 34px;
+      border: 1px solid var(--gold);
+      border-radius: 7px;
+      background: var(--gold);
+      color: #17251e;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.3px;
+      transition: 0.25s ease;
+    }
+
+    .primary-btn:hover {
+      background: var(--gold-light);
+      border-color: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(201, 164, 92, 0.2);
+    }
+
+    .secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 24px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: transparent;
+      color: var(--gold-light);
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .secondary-btn:hover {
+      background: rgba(201, 164, 92, 0.1);
+    }
+
+    /* Анкета */
+
+    .form-section {
+      max-width: 680px;
+      margin: 55px auto 90px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .section-heading h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(30px, 5vw, 42px);
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .form-card {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 35px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    .form-group label {
+      display: block;
+      color: var(--white);
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .form-group select,
+    .readonly-field {
+      width: 100%;
+      min-height: 52px;
+      padding: 13px 15px;
+      border: 1px solid rgba(255, 255, 255, 0.17);
+      border-radius: 7px;
+      background: #172c25;
+      color: var(--white);
+      outline: none;
+    }
+
+    .form-group select:focus {
+      border-color: var(--gold);
+    }
+
+    .form-group select option {
+      background: var(--bg);
+      color: var(--white);
+    }
+
+    .readonly-field {
+      display: flex;
+      align-items: center;
+      color: var(--muted);
+      cursor: default;
+      user-select: none;
+    }
+
+    .readonly-field span {
+      margin-left: auto;
+      color: var(--gold-light);
+      font-size: 12px;
+    }
+
+    .form-card .primary-btn {
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .form-error {
+      display: none;
+      color: var(--danger);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    /* Результат */
+
+    .result-section {
+      padding: 45px 0 90px;
+    }
+
+    .result-header {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .result-header h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 500;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .result-header p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .report-card {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .report-card.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .card-heading {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 35px;
+      height: 35px;
+      flex-shrink: 0;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      color: var(--gold-light);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .card-heading h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 21px;
+      font-weight: 500;
+    }
+
+    .report-list {
+      list-style: none;
+    }
+
+    .report-list li {
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .report-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .report-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .report-list strong {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    .report-list a {
+      color: var(--gold-light);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(224, 196, 134, 0.35);
+    }
+
+    .report-list a:hover {
+      border-bottom-color: var(--gold-light);
+    }
+
+    /* Стоимость */
+
+    .price-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 15px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .price-row:last-child {
+      border-bottom: none;
+    }
+
+    .price-row strong {
+      color: var(--gold-light);
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .price-note {
+      margin-top: 18px;
+      padding: 13px 15px;
+      background: rgba(201, 164, 92, 0.09);
+      border-left: 3px solid var(--gold);
+      border-radius: 4px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Риски */
+
+    .risk-list li::before {
+      background: var(--danger);
+    }
+
+    /* Примечание */
+
+    .legal-note {
+      margin-top: 22px;
+      padding: 17px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .legal-note strong {
+      color: var(--gold-light);
+    }
+
+    /* Призыв к действию */
+
+    .cta-card {
+      margin-top: 24px;
+      padding: 35px 25px;
+      text-align: center;
+      background: linear-gradient(135deg, #294438, #20362c);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .cta-card h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(25px, 4vw, 34px);
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .cta-card p {
+      color: var(--muted);
+      margin-bottom: 23px;
+      font-size: 14px;
+    }
+
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 25px;
+    }
+
+    /* Подвал */
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 25px 0;
+      color: #93a197;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    /* Мобильная адаптация */
+
+    @media (max-width: 700px) {
+      .container {
+        width: min(100% - 28px, 560px);
+      }
+
+      header {
+        padding: 17px 0;
+      }
+
+      .brand {
+        font-size: 16px;
+      }
+
+      .brand svg {
+        width: 43px;
+        height: 38px;
+      }
+
+      .header-label {
+        font-size: 9px;
+        letter-spacing: 1px;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 55px 0 70px;
+      }
+
+      .hero-image {
+        height: 220px;
+        margin-bottom: 27px;
+      }
+
+      .hero-subtitle {
+        margin-bottom: 27px;
+      }
+
+      .form-section {
+        margin: 35px auto 65px;
+      }
+
+      .form-card {
+        padding: 23px 18px;
+      }
+
+      .report-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .report-card.full-width {
+        grid-column: auto;
+      }
+
+      .report-card {
+        padding: 21px 18px;
+      }
+
+      .card-heading h3 {
+        font-size: 19px;
+      }
+
+      .price-row {
+        font-size: 13px;
+      }
+
+      .result-section {
+        padding: 30px 0 65px;
+      }
+
+      .cta-card {
+        padding: 28px 18px;
+      }
+
+      .primary-btn {
+        width: 100%;
+      }
+
+      .result-actions {
+        flex-direction: column;
+      }
+
+      .secondary-btn {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .header-label {
+        display: none;
+      }
+
+      .hero-image {
+        height: 180px;
+      }
+
+      .price-row {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .price-row strong {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Логотип Export Creative">
+          <path d="M47 8V57" stroke="#C9A45C" stroke-width="3" stroke-linecap="round"/>
+          <path d="M43 13L16 48H43V13Z" fill="#C9A45C"/>
+          <path d="M52 20L80 49H52V20Z" fill="#E0C486"/>
+          <path d="M8 61C19 54 30 54 41 61C52 68 63 68 74 61C81 57 88 57 94 60"
+                stroke="#C9A45C" stroke-width="3" stroke-linecap="round"/>
+          <path d="M15 70C26 63 37 63 48 70C59 77 70 77 81 70"
+                stroke="#E0C486" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>EXPORT CREATIVE</span>
+      </div>
+      <div class="header-label">Экспортный навигатор</div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ЭКРАН 1: ГЛАВНАЯ -->
+
+    <section id="homeScreen" class="screen active">
+      <div class="hero">
+        <div class="hero-content">
+          <div class="eyebrow">Ваш путь на международный рынок</div>
+
+          <h1>Export Creative</h1>
+
+          <p class="hero-subtitle">
+            Цифровой навигатор для экспорта малых производств
+          </p>
+
+          <img
+            class="hero-image"
+            src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1400&auto=format&fit=crop"
+            alt="Морские контейнеры и международная логистика"
+            loading="eager"
+          >
+
+          <button class="primary-btn" onclick="showScreen('formScreen')">
+            Рассчитать экспорт
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЭКРАН 2: АНКЕТА -->
+
+    <section id="formScreen" class="screen">
+      <div class="form-section">
+
+        <div class="section-heading">
+          <div class="eyebrow">Шаг 01 / Информация о поставке</div>
+          <h2>Параметры экспорта</h2>
+          <p>Заполните данные, чтобы сформировать предварительный план</p>
+        </div>
+
+        <form class="form-card" id="exportForm">
+
+          <div class="form-group">
+            <label for="productType">1. Тип продукции</label>
+            <select id="productType" required>
+              <option value="" disabled selected>Выберите тип продукции</option>
+              <option value="Авторские куклы">Авторские куклы</option>
+              <option value="Мягкие игрушки">Мягкие игрушки</option>
+              <option value="Деревянные игрушки">Деревянные игрушки</option>
+              <option value="Развивающие игрушки">Развивающие игрушки</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>2. Страна назначения</label>
+            <div class="readonly-field" aria-label="Страна назначения: Китай">
+              Китай
+              <span>Фиксированное направление</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="volume">3. Объем поставки</label>
+            <select id="volume" required>
+              <option value="" disabled selected>Выберите объем партии</option>
+              <option value="До 100 шт.">До 100 шт.</option>
+              <option value="От 100 до 1000 шт.">От 100 до 1000 шт.</option>
+              <option value="Более 1000 шт.">Более 1000 шт.</option>
+            </select>
+          </div>
+
+          <p class="form-error" id="formError">
+            Пожалуйста, заполните все поля анкеты.
+          </p>
+
+          <button type="submit" class="primary-btn">
+            Сформировать план
+          </button>
+
+        </form>
+
+        <div class="result-actions">
+          <button class="secondary-btn" onclick="showScreen('homeScreen')">
+            ← На главную
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ЭКРАН 3: РЕЗУЛЬТАТ -->
+
+    <section id="resultScreen" class="screen">
+      <div class="result-section">
+
+        <div class="result-header">
+          <div class="eyebrow">Шаг 02 / Ваш экспортный маршрут</div>
+          <h2 id="resultTitle">План подготовки: продукция в Китай</h2>
+          <p id="resultSubtitle">Предварительный план экспортной подготовки</p>
+        </div>
+
+        <div class="report-grid">
+
+          <!-- 1. ДОКУМЕНТЫ -->
+
+          <article class="report-card">
+            <div class="card-heading">
+              <div class="card-number">01</div>
+              <h3>Необходимые документы</h3>
+            </div>
+
+            <h4 style="color: var(--gold-light); font-size: 16px; margin-bottom: 14px;">
+              1. Документы для вывоза из РФ:
+            </h4>
+
+            <ul class="report-list" style="margin-bottom: 24px;">
+              <li>Сертификат соответствия ТР ТС 008/2011 «О безопасности игрушек».</li>
+              <li>Внешнеторговый контракт (Contract) и Инвойс (Invoice).</li>
+              <li>Декларация о составе материалов (MSDS).</li>
+              <li>Проект маркировки (этикетка со знаком ЕАС).</li>
+            </ul>
+
+            <h4 style="color: var(--gold-light); font-size: 16px; margin-bottom: 14px;">
+              2. Документы для ввоза в Китай:
+            </h4>
+
+            <ul class="report-list">
+              <li>Сертификат CCC (China Compulsory Certificate) — оформляется после испытаний образцов и заводского аудита.</li>
+              <li>Подтверждение соответствия стандарту GB 6675 (национальный стандарт безопасности игрушек КНР).</li>
+              <li>Маркировка на упрощенном китайском языке (наименование, состав, возрастные ограничения, данные производителя).</li>
+              <li>Технический паспорт изделия на китайском языке.</li>
+            </ul>
+          </article>
+
+          <!-- 2. КУДА ОБРАТИТЬСЯ -->
+
+          <article class="report-card">
+            <div class="card-heading">
+              <div class="card-number">02</div>
+              <h3>Куда обратиться за помощью</h3>
+            </div>
+
+            <ul class="report-list">
+              <li>
+                <strong>ФТС России</strong> — Федеральная таможенная служба.
+                Консультации по вопросам таможенного оформления и классификации товаров.
+                <br>
+                <a href="https://customs.gov.ru/" target="_blank" rel="noopener noreferrer">
+                  Официальный сайт ФТС России →
+                </a>
+              </li>
+
+              <li>
+                <strong>CQC (China Quality Certification Centre)</strong> —
+                китайский центр сертификации качества. Информация о процедурах
+                сертификации CCC.
+                <br>
+                <a href="https://www.cqc.com.cn/" target="_blank" rel="noopener noreferrer">
+                  Официальный сайт CQC →
+                </a>
+              </li>
+
+              <li>
+                <strong>Аккредитованный орган по сертификации</strong> —
+                для проверки требований к конкретной продукции и оформления необходимых документов.
+              </li>
+            </ul>
+          </article>
+
+          <!-- 3. СТОИМОСТЬ -->
+
+          <article class="report-card">
+            <div class="card-heading">
+              <div class="card-number">03</div>
+              <h3>Примерная стоимость</h3>
+            </div>
+
+            <div class="price-list">
+              <div class="price-row">
+                <span>Сертификация ТР ТС 008/2011</span>
+                <strong>от 30 000 ₽</strong>
+              </div>
+
+              <div class="price-row">
+                <span>Сертификация CCC (Китай)</span>
+                <strong>от 80 000 ₽</strong>
+              </div>
+
+              <div class="price-row">
+                <span>Услуги таможенного брокера</span>
+                <strong>от 20 000 ₽</strong>
+              </div>
+            </div>
+
+            <div class="price-note">
+              Указанные суммы являются ориентировочными. Стоимость CCC приведена
+              без учета возможного выездного аудита завода. Итоговая цена зависит
+              от сложности изделия, программы испытаний и объема партии.
+            </div>
+          </article>
+
+          <!-- 4. РИСКИ -->
+
+          <article class="report-card">
+            <div class="card-heading">
+              <div class="card-number">04</div>
+              <h3>Возможные риски</h3>
+            </div>
+
+            <ul class="report-list risk-list">
+              <li>
+                <strong>Отказ в сертификации CCC</strong>
+                из-за несоответствия материалов установленным требованиям,
+                например из-за содержания свинца в краске.
+              </li>
+
+              <li>
+                <strong>Задержка на таможне</strong>
+                из-за несовпадения сведений в инвойсе, контракте и сопроводительных документах.
+              </li>
+
+              <li>
+                <strong>Повреждение груза</strong>
+                при транспортировке из-за недостаточной защиты хрупкой продукции и упаковки.
+              </li>
+            </ul>
+          </article>
+
+        </div>
+
+        <div class="legal-note">
+          <strong>Важно:</strong> ТР ТС 008/2011 действует в рамках Евразийского
+          экономического союза и сам по себе не подтверждает соответствие требованиям
+          Китая. Необходимость CCC и других китайских разрешительных документов
+          следует проверять по конкретному виду изделия, его характеристикам
+          и действующим требованиям страны назначения. Перечень выше является
+          предварительным ориентиром, а не универсальным списком обязательных документов.
+        </div>
+
+        <!-- 5. ПРИЗЫВ К ДЕЙСТВИЮ -->
+
+        <div class="cta-card">
+          <div class="eyebrow">Следующий шаг</div>
+          <h3>Нужна помощь? Оставьте заявку</h3>
+          <p>
+            Получите консультацию по подготовке вашей продукции к экспорту в Китай.
+          </p>
+
+          <a
+            class="primary-btn"
+            href="mailto:sbobobekova-22@edu.ranepa.ru?subject=%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E"
+          >
+            Оставить заявку
+          </a>
+        </div>
+
+        <div class="result-actions">
+          <button class="secondary-btn" onclick="showScreen('formScreen')">
+            ← Изменить параметры
+          </button>
+
+          <button class="secondary-btn" onclick="showScreen('homeScreen')">
+            На главную
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Export Creative. Цифровой навигатор экспортной подготовки.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Переключение экранов без перезагрузки страницы
+
+    function showScreen(screenId) {
+      const screens = document.querySelectorAll(".screen");
+
+      screens.forEach(screen => {
+        screen.classList.remove("active");
+      });
+
+      const targetScreen = document.getElementById(screenId);
+
+      if (targetScreen) {
+        targetScreen.classList.add("active");
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      }
+    }
+
+    // Обработка анкеты
+
+    const exportForm = document.getElementById("exportForm");
+
+    exportForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const productType = document.getElementById("productType").value;
+      const volume = document.getElementById("volume").value;
+      const errorMessage = document.getElementById("formError");
+
+      if (!productType || !volume) {
+        errorMessage.style.display = "block";
+        return;
+      }
+
+      errorMessage.style.display = "none";
+
+      // Формирование персонального заголовка
+
+      document.getElementById("resultTitle").textContent =
+        `План подготовки: ${productType} в Китай`;
+
+      document.getElementById("resultSubtitle").textContent =
+        `Объем поставки: ${volume}. Предварительный маршрут экспортной подготовки.`;
+
+      // Переход к результату
+
+      showScreen("resultScreen");
+    });
+  </script>
+
+</body>
+</html>
